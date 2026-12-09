@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis & Materi Shorof ASAS 1 - Kelas 10</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans (UI) & Amiri (Arabic Harakat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tealDeep: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              200: '#99F6E4',
+              600: '#0D9488',
+              700: '#0F766E',
+              800: '#115E59',
+              900: '#134E4A',
+              950: '#042F2E',
+            },
+            amberAccent: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            },
+            tealBg: '#F4FBFB',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F4FBFB;
+      color: #042F2E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.15;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E6F6F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #99F6E4;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0D9488;
+    }
+
+    /* Slide Transition Animations */
+    .slide-enter-right {
+      animation: slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .slide-enter-left {
+      animation: slideInLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(36px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-36px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .glass-nav {
+      background: rgba(244, 251, 251, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amberAccent-100 selection:text-tealDeep-950">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-tealDeep-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 min-h-[4rem] py-2 flex items-center justify-between gap-2 sm:gap-3">
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-tealDeep-900 text-amberAccent-400 flex items-center justify-center shadow-sm group-hover:bg-tealDeep-800 transition-colors">
+          <span class="font-arabic text-2xl font-bold leading-none pt-1">ص</span>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold text-tealDeep-900 tracking-tight leading-tight">SHOROF ASAS 1</h1>
+          <p class="text-[11px] font-medium text-teal-700/70">Grade 10 • 4 Dars Utama</p>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2">
+        <a href="https://zamwellproject.github.io/Diniyah/" class="btn-home px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-tealDeep-800 hover:bg-tealDeep-100/80 border border-tealDeep-200 flex items-center gap-1.5" title="Kembali ke Daftar Pelajaran">&larr; <span class="hidden sm:inline">Daftar Pelajaran</span><span class="sm:hidden">Pelajaran</span></a>
+        <button id="nav-home-btn" onclick="navigateTo('home')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-tealDeep-900 text-white shadow-sm">
+          Beranda Kuis
+        </button>
+        <button id="nav-materi-btn" onclick="navigateTo('materi')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-tealDeep-900 bg-amberAccent-100/90 hover:bg-amberAccent-100 border border-amberAccent-500/30 flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-amberAccent-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          <span>Pelajari Materi</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-tealDeep-950 via-tealDeep-900 to-tealDeep-800 text-white p-6 sm:p-10 shadow-xl">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-amberAccent-500/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute right-8 bottom-4 font-arabic text-8xl sm:text-9xl text-white/5 select-none pointer-events-none">الصَّرْفُ</div>
+        
+        <div class="relative z-10 max-w-2xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-amberAccent-300 text-xs font-semibold tracking-wide">
+            <span>BANK SOAL & RANGKUMAN SHOROF</span>
+            <span>•</span>
+            <span>60 SOAL LENGKAP</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug">
+            Latihan Interaktif <span class="text-amberAccent-400">Ilmu Shorof</span> ASAS 1 Kelas 10
+          </h2>
+          <p class="text-tealDeep-100 text-sm sm:text-base leading-relaxed">
+            Uji pemahaman kaidah perubahan kata (tashrif) melalui kuis slide bergeser per soal, koreksi jawaban otomatis, serta rangkuman khusus soal yang salah beserta kunci jawabannya.
+          </p>
+          
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button onclick="startQuiz('all')" class="px-6 py-3.5 rounded-2xl bg-amberAccent-500 hover:bg-amberAccent-600 text-tealDeep-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amberAccent-500/20 transition-all transform active:scale-95 flex items-center gap-2">
+              <span>Mulai Semua Soal (60)</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+            <button onclick="navigateTo('materi')" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+              <span>Pelajari Materi Shorof ASAS 1</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Settings Bar -->
+      <div class="bg-white rounded-2xl border border-tealDeep-100 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-sm font-bold text-tealDeep-900">Pengaturan Mode Kuis</h3>
+          <p class="text-xs text-teal-700/70">Sesuaikan pengalaman latihan sebelum memilih Dars di bawah</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="opt-instant-feedback" checked class="w-4 h-4 rounded text-tealDeep-800 focus:ring-tealDeep-600 border-slate-300">
+            <span class="text-xs sm:text-sm font-semibold text-slate-700">Koreksi Langsung saat Klik</span>
+          </label>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="opt-shuffle" class="w-4 h-4 rounded text-tealDeep-800 focus:ring-tealDeep-600 border-slate-300">
+            <span class="text-xs sm:text-sm font-semibold text-slate-700">Acak Urutan Soal</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Dars Cards Grid -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold text-tealDeep-900">Pilih Latihan Per Dars (15 Soal / Dars)</h3>
+          <span class="text-xs font-semibold text-teal-700/70">Dars 1 – Dars 4</span>
+        </div>
+
+        <div id="dars-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MATERI ASAS 1 ==================== -->
+    <section id="view-materi" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-3xl border border-tealDeep-100 shadow-sm">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amberAccent-600">Ringkasan Kaidah & Wazan</span>
+          <h2 class="text-2xl font-extrabold text-tealDeep-900 mt-0.5">Pelajari Materi Shorof ASAS 1</h2>
+          <p class="text-xs sm:text-sm text-teal-700/80 mt-1">Pahami wazan fi'il madhi tsulatsi, dhamir muttasil, dhamir maf'ul bih, dan fi'il mudhari'.</p>
+        </div>
+        <button onclick="navigateTo('home')" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-tealDeep-50 hover:bg-tealDeep-100 text-tealDeep-900 text-xs sm:text-sm font-bold transition-colors">
+          ← Kembali ke Menu Kuis
+        </button>
+      </div>
+
+      <!-- Dars Tabs -->
+      <div id="materi-tabs" class="flex gap-2 overflow-x-auto pb-2">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Active Materi Content Card -->
+      <div id="materi-content" class="bg-white rounded-3xl border border-tealDeep-100 p-6 sm:p-8 shadow-sm space-y-6">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: QUIZ SLIDER ==================== -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- Quiz Header & Progress -->
+      <div class="bg-white rounded-2xl border border-tealDeep-100 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <span id="quiz-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-amberAccent-100 text-amberAccent-700 text-xs font-bold">Dars 1</span>
+            <h2 id="quiz-title" class="text-sm sm:text-base font-extrabold text-tealDeep-900 mt-1">أوزان الفعل الماضي الثلاثي</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-xs text-teal-700/70 font-medium">Progres Soal</div>
+              <div id="quiz-counter" class="text-sm sm:text-base font-extrabold text-tealDeep-900">1 / 15</div>
+            </div>
+            <button onclick="confirmExitQuiz()" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Keluar Kuis">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-tealDeep-50 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-tealDeep-800 to-amberAccent-500 transition-all duration-300" style="width: 10%"></div>
+        </div>
+
+        <!-- Number Navigator Pills -->
+        <div id="quiz-pills" class="flex gap-1.5 overflow-x-auto pt-1 pb-1">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Slide Question Card (Swipeable) -->
+      <div id="slide-wrapper" class="relative">
+        <div id="question-card" class="bg-white rounded-3xl border border-tealDeep-100 p-6 sm:p-8 shadow-md min-h-[380px] flex flex-col justify-between select-none">
+          <!-- Question & Options rendered here -->
+        </div>
+      </div>
+
+      <!-- Bottom Slide Controls -->
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <button id="btn-prev" onclick="prevSlide()" class="px-5 py-3 rounded-2xl bg-white hover:bg-tealDeep-50 text-tealDeep-900 border border-tealDeep-200 font-bold text-sm transition-all disabled:opacity-40 disabled:pointer-events-none flex items-center gap-2 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          <span>Sebelumnya</span>
+        </button>
+
+        <span class="hidden sm:inline text-xs text-slate-400 font-medium">Geser kartu atau gunakan tombol panah ← →</span>
+
+        <button id="btn-next" onclick="nextSlide()" class="px-6 py-3 rounded-2xl bg-tealDeep-900 hover:bg-tealDeep-800 text-white font-bold text-sm transition-all flex items-center gap-2 shadow-md">
+          <span id="btn-next-label">Selanjutnya</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: RESULTS & WRONG SUMMARY ==================== -->
+    <section id="view-result" class="hidden space-y-6">
+      <!-- Score Overview Card -->
+      <div class="bg-gradient-to-br from-tealDeep-950 via-tealDeep-900 to-tealDeep-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center md:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-amberAccent-500/20 text-amberAccent-300 text-xs font-bold tracking-wide">HASIL EVALUASI KUIS</span>
+            <h2 id="result-heading" class="text-2xl sm:text-3xl font-extrabold">Mumtaz! Latihan Selesai</h2>
+            <p id="result-subtext" class="text-tealDeep-100 text-sm max-w-lg">Berikut adalah rincian perolehan skormu serta rangkuman khusus soal-soal yang masih keliru beserta kunci jawabannya.</p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5">
+            <div class="text-center px-3">
+              <div id="score-percent" class="text-3xl sm:text-4xl font-extrabold text-amberAccent-400">0%</div>
+              <div class="text-[11px] uppercase tracking-wider text-tealDeep-200 font-semibold mt-0.5">Nilai Akhir</div>
+            </div>
+            <div class="h-12 w-px bg-white/15"></div>
+            <div class="space-y-1 text-xs sm:text-sm">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-emerald-300 font-semibold">✓ Benar:</span>
+                <span id="score-correct" class="font-bold">0</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-rose-300 font-semibold">✕ Salah / Kosong:</span>
+                <span id="score-wrong" class="font-bold">0</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-tealDeep-200 font-semibold">Total Soal:</span>
+                <span id="score-total" class="font-bold">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-3">
+          <button id="btn-retry-wrong" onclick="retryWrongQuestions()" class="px-5 py-3 rounded-xl bg-amberAccent-500 hover:bg-amberAccent-600 text-tealDeep-950 font-extrabold text-xs sm:text-sm transition-all shadow-md">
+            Ulangi Hanya Soal yang Salah
+          </button>
+          <button onclick="restartCurrentQuiz()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition-all">
+            Ulangi Semua Soal Ini
+          </button>
+          <button onclick="navigateTo('home')" class="px-5 py-3 rounded-xl bg-transparent hover:bg-white/10 text-tealDeep-200 hover:text-white font-semibold text-xs sm:text-sm transition-all">
+            Pilih Dars Lain
+          </button>
+        </div>
+      </div>
+
+      <!-- Wrong Answers Summary Section -->
+      <div id="wrong-summary-container" class="space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-tealDeep-100 py-5 text-center text-xs text-teal-700/60">
+    Aplikasi Kuis & Materi Shorof ASAS 1 (Grade 10) • Siap untuk GitHub Pages
+  </footer>
+
+  <!-- ==================== JAVASCRIPT DATA & LOGIC ==================== -->
+  <script>
+    // 1. DATA MATERI SHOROF ASAS 1 (4 DARS)
+    const MATERI_DATA = [
+      {
+        id: 'dars1',
+        badge: 'Dars 1',
+        arabicTitle: 'أَوْزَانُ الْفِعْلِ الْمَاضِي الثَّلَاثِي',
+        indoTitle: 'Wazan Fi\'il Madhi Tsulatsi (فَعَلَ - فَعِلَ - فَعُلَ)',
+        summary: 'Fi\'il madhi tsulatsi mujarrad memiliki 3 wazan utama berdasarkan harakat pada huruf tengahnya (\'ain al-fi\'il). Huruf-huruf ف ع ل digunakan sebagai lambang posisi huruf asal.',
+        kaidah: [
+          'Huruf pertama dinamakan فَاءُ الْفِعْلِ (Fa\' al-Fi\'il), huruf kedua عَيْنُ الْفِعْلِ (\'Ain al-Fi\'il), dan huruf ketiga لَامُ الْفِعْلِ (Lam al-Fi\'il).',
+          'Tiga wazan fi\'il madhi tsulatsi: 1) فَعَلَ (dengan Fathah di \'ain), 2) فَعِلَ (dengan Kasrah di \'ain), 3) فَعُلَ (dengan Dhammah di \'ain).',
+          'Contoh wazan فَعَلَ: خَرَجَ ، دَخَلَ. Contoh wazan فَعِلَ: سَمِعَ ، فَهِمَ. Contoh wazan فَعُلَ: قَرُبَ.'
+        ],
+        tableHeaders: ['Wazan Fi\'il', 'Harakat \'Ain Al-Fi\'il', 'Contoh Kata dalam Soal'],
+        tableRows: [
+          ['فَعَلَ', 'Fathah (فتحة)', 'خَرَجَ ، دَخَلَ'],
+          ['فَعِلَ', 'Kasrah (كسرة)', 'سَمِعَ ، فَهِمَ'],
+          ['فَعُلَ', 'Dhammah (ضمة)', 'قَرُبَ']
+        ]
+      },
+      {
+        id: 'dars2',
+        badge: 'Dars 2',
+        arabicTitle: 'ضَمَائِرُ الرَّفْعِ الْمُتَّصِلَةِ وَالْبَارِزَةِ وَالْمُسْتَتِرَةِ',
+        indoTitle: 'Damir Rafa\' Muttasil, Bariz, dan Mustatir',
+        summary: 'Damir (kata ganti) yang bersambung dengan fi\'il madhi berfungsi sebagai fa\'il (pelaku). Ada yang tampak (bariz) dan ada yang tersembunyi (mustatir).',
+        kaidah: [
+          'Damir Mutakallim: تُ (untuk tunggal), نَا (untuk jamak/mutakalimin seperti كتبنا).',
+          'Damir Mukhathab: تَ (kamu laki-laki), تِ (kamu perempuan), تُمَا (kalian berdua), تُمْ (kalian laki-laki), تُنَّ (kalian perempuan).',
+          'Damir Ghaib: هُ (mustatir untuk هو), هِيَ (mustatir untuk هي), ا (alif itsnain untuk كتبا), و (wawu jama\'ah untuk كتبوا), ن (nun niswah untuk كتبن).'
+        ],
+        tableHeaders: ['Jenis Damir / Pelaku', 'Bentuk / Contoh Kata', 'Keterangan'],
+        tableRows: [
+          ['متكلم (Mutakallim)', 'كَتَبْتُ ، كَتَبْنَا', 'Pelaku saya atau kami'],
+          ['مخاطب (Mukhathab)', 'كَتَبْتَ ، كَتَبْتُمْ', 'Pelaku lawan bicara'],
+          ['غائب (Ghaib / Mustatir)', 'كَتَبَ (هو) ، كَتَبَتْ (هي)', 'Pelaku tersembunyi atau dengan alif/wawu']
+        ]
+      },
+      {
+        id: 'dars3',
+        badge: 'Dars 3',
+        arabicTitle: 'ضَمَائِرُ الْمَفْعُولِ بِهِ الْمُتَّصِلَةُ',
+        indoTitle: 'Damir Maf\'ul Bih Muttasil (Objek Kata Ganti)',
+        summary: 'Fi\'il muta\'addid (kata kerja transitif yang menerima objek seperti شكر) dapat disambung dengan damir maf\'ul bih seperti ي (mutakallim), ه (ghaib), dll.',
+        kaidah: [
+          'Ketika fi\'il yang berdamir fa\'il تُمْ bersambung dengan damir maf\'ul bih, disisipkan huruf tertentu (seperti wawu pada عرفتموه atau nun pada عرفتموني).',
+          'Huruf نُونَ الْوِقَايَةِ (nun wiqayah) ditambahkan sebelum ya\' mutakallim (ي) agar fi\'il tidak kasrah, seperti pada شكرني.',
+          'Tidak semua fi\'il menerima objek (ada fi\'il lazim yang tidak butuh maf\'ul bih, contohnya: شاع الرجل).'
+        ],
+        tableHeaders: ['Bentuk Gabungan', 'Contoh Kata', 'Penjelasan Kaidah'],
+        tableRows: [
+          ['Fi\'il + Mutakallim (ي)', 'شَكَرَنِي', 'Penambahan nun wiqayah (ن)'],
+          ['Fi\'il + تُمْ + هُ', 'عَرَفْتُمُوهُ', 'Penambahan wawu (و) penghubung'],
+          ['Fi\'il + تُمْ + نَا', 'عَرَفْتُمُونَا', 'Penambahan wawu dan nun']
+        ]
+      },
+      {
+        id: 'dars4',
+        badge: 'Dars 4',
+        arabicTitle: 'تَحْوِيلُ الْفِعْلِ الْمَاضِي إِلَى الْمُضَارِعِ',
+        indoTitle: 'Perubahan Fi\'il Madhi ke Fi\'il Mudhari\'',
+        summary: 'Fi\'il mudhari\' dibentuk dari fi\'il madhi dengan menambahkan salah satu huruf mudhara\'ah di awal kata, serta mensukunkan huruf fa\' al-fi\'il.',
+        kaidah: [
+          'Empat huruf mudhara\'ah disingkat dalam rumus أَنَيْتُ (Hamzah أ، Nun ن، Ya ي، Ta ت).',
+          'Huruf pertama setelah huruf mudhara\'ah (yakni فاء الفعل) harus disukunkan (disesuaikan harakatnya sesuai kaidah tasrif).',
+          'Contoh: كَتَبَ menjadi يَكْتُبُ (dengan ya\' mudhara\'ah dan sukun pada kaf/fa\' fi\'il).'
+        ],
+        tableHeaders: ['Huruf Mudhara\'ah (أنيت)', 'Fungsi / Subjek', 'Contoh Perubahan'],
+        tableRows: [
+          ['الهمزة (أ)', 'Mutakallim (saya)', 'فَتَحَ → أَفْتَحُ'],
+          ['التاء (ت)', 'Mukhathab / Ghaib perempuan', 'دَخَلَ → تَدْخُلُ'],
+          ['الياء (ي)', 'Ghaib laki-laki', 'خَرَجَ → يَخْرُجُ'],
+          ['النون (ن)', 'Mutakallim ma\'al-ghair (kami)', 'جَلَسَ → نَجْلِسُ']
+        ]
+      }
+    ];
+
+    // 2. BANK SOAL SHOROF ASAS 1 G10 (60 SOAL + KUNCI JAWABAN RESMI)
+    const QUESTIONS_DATA = [
+      // ==================== DARS 1 ====================
+      {
+        id: 1, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'مَاذَا يُسَمَّى الْحَرْفُ الْأَوَّلُ مِنَ الْفِعْلِ الْمَاضِي الثَّلَاثِي؟',
+        options: { a: 'عَيْنَ الْفِعْلِ', b: 'فَاءَ الْفِعْلِ', c: 'لَامَ الْفِعْلِ', d: 'حَرْفَ الْمُضَارَعَةِ' },
+        answer: 'b',
+        explanation: 'Huruf pertama dari fi\'il madhi tsulatsi dinamakan فَاءُ الْفِعْلِ (Fa\' al-Fi\'il).'
+      },
+      {
+        id: 2, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'كَمْ عَدَدُ أَوْزَانِ الْفِعْلِ الْمَاضِي الثَّلَاثِي؟',
+        options: { a: 'وَزْنَانِ', b: 'أَرْبَعَةُ أَوْزَانٍ', c: 'خَمْسَةُ أَوْزَانٍ', d: 'ثَلَاثَةُ أَوْزَانٍ' },
+        answer: 'd',
+        explanation: 'Fi\'il madhi tsulatsi memiliki 3 wazan utama: فَعَلَ، فَعِلَ، فَعُلَ.'
+      },
+      {
+        id: 3, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'أَيُّ كَلِمَةٍ مِنَ الْكَلِمَاتِ الْآتِيَةِ تَعَدُّ عَلَى وَزْنِ (فَعَلَ)؟',
+        options: { a: 'خَرَجَ', b: 'سَمِعَ', c: 'قَرُبَ', d: 'فَهِمَ' },
+        answer: 'a',
+        explanation: 'خَرَجَ berharakat fathah pada huruf tengahnya, sehingga mengikuti wazan فَعَلَ.'
+      },
+      {
+        id: 4, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'مَاذَا يُسَمَّى الْحَرْفُ الثَّانِي مِنَ الْفِعْلِ الْمَاضِي الثَّلَاثِي؟',
+        options: { a: 'فَاءَ الْفِعْلِ', b: 'لَامَ الْفِعْلِ', c: 'عَيْنَ الْفِعْلِ', d: 'حَرْفَ الْعِلَّةِ' },
+        answer: 'c',
+        explanation: 'Huruf kedua dari fi\'il tsulatsi dinamakan عَيْنَ الْفِعْلِ (\'Ain al-Fi\'il).'
+      },
+      {
+        id: 5, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'مَا الْحَرَكَةُ الَّتِي تَكُونُ عَلَى عَيْنِ الْفِعْلِ فِي وَزْنِ (فَعِلَ)؟',
+        options: { a: 'الْفَتْحَةُ', b: 'الْكَسْرَةُ', c: 'الضَّمَّةُ', d: 'السُّكُونُ' },
+        answer: 'b',
+        explanation: 'Pada wazan فَعِلَ, huruf kedua (\'ain fi\'il) berharakat kasrah.'
+      },
+      {
+        id: 6, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'مَا وَزْنُ الْفِعْلِ «دَخَلَ»؟',
+        options: { a: 'فَعِلَ', b: 'فَعُلَ', c: 'فَعَلَ', d: 'فَاعَلَ' },
+        answer: 'c',
+        explanation: 'دَخَلَ mengikuti wazan فَعَلَ dengan fathah pada semua hurufnya.'
+      },
+      {
+        id: 7, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'أَيُّ حَرْفٍ يُقَابِلُ اللَّامَ فِي كَلِمَةِ «فَعَلَ»؟',
+        options: { a: 'الْحَرْفُ الْأَوَّلُ', b: 'الْحَرْفُ الثَّانِي', c: 'الْحَرْفُ الثَّالِثُ', d: 'الْحَرْفُ الرَّابِعُ' },
+        answer: 'c',
+        explanation: 'Huruf ketiga (ل) dari wazan فَعَلَ, فَعِلَ, فَعُلَ, berkorespondensi dengan huruf ketiga dari kata kerja.'
+      },
+      {
+        id: 8, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'أَيُّ مِمَّا يَأْتِي مِنْ أَمْثِلَةِ وَزْنِ (فَعِلَ)؟',
+        options: { a: 'خَرَجَ', b: 'دَخَلَ', c: 'قَرُبَ', d: 'فَهِمَ' },
+        answer: 'd',
+        explanation: 'فَهِمَ berharakat kasrah di huruf tengahnya, sehingga termasuk contoh wazan فَعِلَ.'
+      },
+      {
+        id: 9, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'مَا الْحَرَكَةُ الَّتِي تَكُونُ عَلَى عَيْنِ الْفِعْلِ فِي وَزْنِ (فَعُلَ)؟',
+        options: { a: 'الْفَتْحَةُ', b: 'الْكَسْرَةُ', c: 'الضَّمَّةُ', d: 'السُّكُونُ' },
+        answer: 'c',
+        explanation: 'Pada wazan فَعُلَ, huruf kedua (\'ain fi\'il) berharakat dhammah.'
+      },
+      {
+        id: 10, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'مَا الْحَرْفُ الَّذِي يُقَابِلُ فَاءَ الْفِعْلِ فِي كَلِمَةِ «فَعَلَ»؟',
+        options: { a: 'الْحَرْفُ الْأَوَّلُ', b: 'الْحَرْفُ الثَّانِي', c: 'الْحَرْفُ الثَّالِثُ', d: 'الْحَرْفُ الْأَخِيرُ' },
+        answer: 'a',
+        explanation: 'Fa\' al-fi\'il (ف) berkorespondensi dengan huruf pertama dari fi\'il tsulatsi.'
+      },
+      {
+        id: 11, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'أَيُّ الْأَفْعَالِ الْآتِيَةِ عَيْنُهُ مَضْمُومَةٌ؟',
+        options: { a: 'خَرَجَ', b: 'سَمِعَ', c: 'فَهِمَ', d: 'قَرُبَ' },
+        answer: 'd',
+        explanation: 'قَرُبَ memiliki huruf tengah yang didhammah (wazan فَعُلَ).'
+      },
+      {
+        id: 12, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'لِمَاذَا سُمِّيَتِ الْحُرُوفُ الثَّلَاثَةُ بِفَاءِ الْفِعْلِ وَعَيْنِ الْفِعْلِ وَلَامِ الْفِعْلِ؟',
+        options: { a: 'لِأَنَّهَا تُقَابِلُ حُرُوفَ كَلِمَةِ (فَعَلَ)', b: 'لِأَنَّهَا حُرُوفُ الْمُضَارَعَةِ', c: 'لِأَنَّهَا حُرُوفُ الْجَمْعِ', d: 'لِأَنَّهَا حُرُوفُ الْمَصْدَرِ' },
+        answer: 'a',
+        explanation: 'Penamaan tersebut karena huruf-huruf itu memproyeksikan huruf asli pada timbangan kata فَعَلَ.'
+      },
+      {
+        id: 13, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'إِذَا كَانَتْ عَيْنُ الْفِعْلِ مَفْتُوحَةً، فَإِلَى أَيِّ وَزْنٍ يَنْتَمِي الْفِعْلُ؟',
+        options: { a: 'فَعِلَ', b: 'فَعُلَ', c: 'فَعَلَ', d: 'فَاعِلُ' },
+        answer: 'c',
+        explanation: 'Jika \'ain fi\'il berharakat fathah, maka fi\'il tersebut berwazan فَعَلَ.'
+      },
+      {
+        id: 14, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'أَيُّ الْمَجْمُوعَاتِ الْآتِيَةِ تَحْتَوِي عَلَى أَمْثِلَةٍ مِنْ أَوْزَانِ الْفِعْلِ الْمَاضِي الثَّلَاثِيِّ الثَّلَاثَةِ بِالتَّرْتِيبِ: فَعَلَ، فَعِلَ، فَعُلَ؟',
+        options: { a: 'سَمِعَ، خَرَجَ، قَرُبَ', b: 'خَرَجَ، سَمِعَ، قَرُبَ', c: 'قَرُبَ، فَهِمَ، دَخَلَ', d: 'دَخَلَ، قَرُبَ، فَهِمَ' },
+        answer: 'b',
+        explanation: 'خَرَجَ (فعل)، سَمِعَ (فعل)، قَرُبَ (فعل) sesuai urutan wazan yang diminta.'
+      },
+      {
+        id: 15, dars: 'dars1', darsName: 'Dars 1: أوزان الفعل الماضي الثلاثي',
+        q: 'إِذَا كَانَ الْفِعْلُ مَاضِيًا ثُلَاثِيًّا، وَكَانَ حَرْفُهُ الْأَوَّلُ مِثْلَ الْفَاءِ... فَمَا الْمَقْصُودُ بِهَذِهِ الْحُرُوفِ؟',
+        options: { a: 'أَنَّهَا حُرُوفٌ زَائِدَةٌ فِي الْفِعْلِ', b: 'أَنَّهَا حُرُوفُ الْفِعْلِ الْمُضَارِعِ', c: 'أَنَّهَا حُرُوفٌ لَا تُوجَدُ فِي الْفِعْلِ', d: 'أَنَّهَا رُمُوزٌ لِتَحْدِيدِ مَوَاقِعِ حُرُوفِ الْفِعْلِ الثَّلَاثِيِّ' },
+        answer: 'd',
+        explanation: 'Istilah fa\', \'ain, dan lam fi\'il adalah simbol/rumus untuk menentukan posisi huruf asal fi\'il tsulatsi.'
+      },
+
+      // ==================== DARS 2 ====================
+      {
+        id: 16, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'مَا نَوْعُ الضَّمِيرِ فِي الْفِعْلِ «كَتَبْتُ»؟',
+        options: { a: 'ضَمِيرُ الْمُخَاطَبِ', b: 'ضَمِيرُ الْمُتَكَلِّمِ', c: 'ضَمِيرُ الْغَائِبِ', d: 'ضَمِيرُ الْمُثَنَّى' },
+        answer: 'b',
+        explanation: 'Ta\' mutakallim (تُ) pada كتبتُ adalah ضمير المتكلم (kata ganti orang pertama).'
+      },
+      {
+        id: 17, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'مَا الضَّمِيرُ الَّذِي تَدُلُّ عَلَيْهِ «وَاوُ الْجَمَاعَةِ»؟',
+        options: { a: 'هِيَ', b: 'أَنْتُمْ', c: 'هُوَ', d: 'هُمْ' },
+        answer: 'd',
+        explanation: 'Wawu jama\'ah pada fi\'il (seperti كتبوا) merujuk pada kata ganti هُمْ (mereka laki-laki).'
+      },
+      {
+        id: 18, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'مَا الضَّمِيرُ الْمُتَّصِلُ فِي الْفِعْلِ «كَتَبْنَا»؟',
+        options: { a: 'تُ', b: 'تُمْ', c: 'نَا', d: 'نُونُ النِّسْوَةِ' },
+        answer: 'c',
+        explanation: 'Huruf (نا) pada كتبنا adalah damir muttasil penanda mutakallim ma\'al-ghair.'
+      },
+      {
+        id: 19, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'أَيُّ ضَمِيرٍ يُسْتَخْدَمُ لِلْمُتَكَلِّمِ؟',
+        options: { a: 'تُ', b: 'تَ', c: 'تُمْ', d: 'تِ' },
+        answer: 'a',
+        explanation: 'Damir (تُ) digunakan untuk mutakallim tunggal (saya).'
+      },
+      {
+        id: 20, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'مَا نَوْعُ التَّاءِ فِي الْفِعْلِ «كَتَبَتْ»؟',
+        options: { a: 'تَاءِ الْفَاعِلِ', b: 'تَاءِ التَّأْنِيثِ السَّاكِنَةِ', c: 'تَاءِ الْمُتَكَلِّمِ', d: 'تَاءِ الْمُثَنَّى' },
+        answer: 'b',
+        explanation: 'Ta\' yang bersukun di akhir كتبتْ adalah ta\' ta\'nits sakinah (penanda subjek perempuan).'
+      },
+      {
+        id: 21, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'أَيُّ فِعْلٍ يَدُلُّ عَلَى الْمُتَكَلِّمِينَ؟',
+        options: { a: 'كَتَبْتَ', b: 'كَتَبُوا', c: 'كَتَبْنَا', d: 'كَتَبَتْ' },
+        answer: 'c',
+        explanation: 'كَتَبْنَا bermaksud "kami telah menulis" (untuk mutakallimin).'
+      },
+      {
+        id: 22, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'مَا الضَّمِيرُ الْمُسْتَتِرُ فِي الْفِعْلِ «كَتَبَ»؟',
+        options: { a: 'هِيَ', b: 'هُوَ', c: 'هُمْ', d: 'أَنْتَ' },
+        answer: 'b',
+        explanation: 'Fi\'il كَتَبَ tanpa damir bariz di belakangnya menyimpan damir mustatir تقديره هُوَ.'
+      },
+      {
+        id: 23, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'لِمَنْ تُسْتَخْدَمُ نُونُ النِّسْوَةِ؟',
+        options: { a: 'لِلْمُذَكَّرِ', b: 'لِلْمُتَكَلِّمِ', c: 'لِلْمُثَنَّى', d: 'لِلْمُؤَنَّثِ' },
+        answer: 'd',
+        explanation: 'Nun niswah (ن) digunakan khusus untuk jamak perempuan (للمؤنث).'
+      },
+      {
+        id: 24, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'مَا الضَّمِيرُ الْمُتَّصِلُ فِي الْفِعْلِ «كَتَبْتُمْ»؟',
+        options: { a: 'تُمْ', b: 'تُ', c: 'تَ', d: 'نَا' },
+        answer: 'a',
+        explanation: 'Damir muttasil pada كتبتم adalah تُمْ (untuk kalian laki-laki).'
+      },
+      {
+        id: 25, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'أَيُّ فِعْلٍ يَدُلُّ عَلَى الْمُثَنَّى الْمُذَكَّرِ الْغَائِبِ؟',
+        options: { a: 'كَتَبُوا', b: 'كَتَبَتَا', c: 'كَتَبَا', d: 'كَتَبْنَ' },
+        answer: 'c',
+        explanation: 'كَتَبَا menggunakan alif itsnain untuk muthanna mudzakkar ghaib.'
+      },
+      {
+        id: 26, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'مَا الضَّمِيرُ الْمُسْتَتِرُ فِي الْفِعْلِ «كَتَبَتْ»؟',
+        options: { a: 'هُوَ', b: 'هِيَ', c: 'هُمْ', d: 'أَنْتُنَّ' },
+        answer: 'b',
+        explanation: 'Fi\'il كتبتْ menyimpan damir mustatir تقديره هِيَ.'
+      },
+      {
+        id: 27, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'أَيُّ ضَمِيرٍ مِنَ الضَّمَائِرِ الْآتِيَةِ يَدُلُّ عَلَى الْمُخَاطَبَةِ الْمُفْرَدَةِ؟',
+        options: { a: 'تَ', b: 'تُمْ', c: 'تُ', d: 'تِ' },
+        answer: 'd',
+        explanation: 'Huruf تِ pada كتبتِ digunakan untuk mukhathabah mufradah (kamu perempuan).'
+      },
+      {
+        id: 28, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'مَا الْفَرْقُ بَيْنَ «كَتَبَا» وَ«كَتَبَتَا»؟',
+        options: { a: 'الْأَوَّلُ لِلْمُثَنَّى الْمُذَكَّرِ، وَالثَّانِي لِلْمُثَنَّى الْمُؤَنَّثِ', b: 'الْأَوَّلُ لِلْمُفْرَدِ، وَالثَّانِي لِلْجَمْعِ', c: 'الْأَوَّلُ لِلْمُؤَنَّثِ، وَالثَّانِي لِلْمُذَكَّرِ', d: 'كِلَاهُمَا لِلْمُتَكَلِّمِ' },
+        answer: 'a',
+        explanation: 'كتبا untuk muthanna mudzakkar, sedangkan كتبتا dengan ta\' ta\'nits untuk muthanna mu\'annats.'
+      },
+      {
+        id: 29, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'أَيُّ مَجْمُوعَةٍ تَحْتَوِي عَلَى ضَمَائِرِ الْمُخَاطَبِ كُلِّهَا؟',
+        options: { a: 'تُ، نَا، تَ، تِ', b: 'هُوَ، هِيَ، تَ، تِ', c: 'تَ، تِ، تُمَا، تُمْ، تُنَّ', d: 'أَلِفُ الْمُثَنَّى، وَاوُ الْجَمَاعَةِ، نُونُ النِّسْوَةِ' },
+        answer: 'c',
+        explanation: 'Kelompok تَ، تِ، تُمَا، تُمْ، تُنَّ adalah seluruh damir mukhathab.'
+      },
+      {
+        id: 30, dars: 'dars2', darsName: 'Dars 2: ضمائر الرفع المتصلة والبارزة والمستترة',
+        q: 'فِي الْجُمْلَةِ «الطَّالِبَاتُ كَتَبْنَ الدَّرْسَ»، مَا الضَّمِيرُ الَّذِي يَدُلُّ عَلَى الْفَاعِلِ، وَمَا نَوْعُهُ؟',
+        options: { a: 'أَلِفُ الْمُثَنَّى، وَهِيَ لِلْمُؤَنَّثِ', b: 'نُونُ النِّسْوَةِ، وَهِيَ لِلْمُؤَنَّثِ', c: 'وَاوُ الْجَمَاعَةِ، وَهِيَ لِلْمُذَكَّرِ', d: 'تَاءُ الْفَاعِلِ، وَهِيَ لِلْمُتَكَلِّمِ' },
+        answer: 'b',
+        explanation: 'Huruf nun pada كتبنَ adalah nun niswah yang menunjukkan pelaku perempuan (الطالبات).'
+      },
+
+      // ==================== DARS 3 ====================
+      {
+        id: 31, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'إِلَى كَمْ قِسْمٍ تَنْقَسِمُ ضَمَائِرُ الْمَفْعُولِ بِهِ الْمُتَّصِلَةُ؟',
+        options: { a: 'قِسْمَيْنِ', b: 'ثَلَاثَةِ أَقْسَامٍ', c: 'أَرْبَعَةِ أَقْسَامٍ', d: 'خَمْسَةِ أَقْسَامٍ' },
+        answer: 'b',
+        explanation: 'Damir maf\'ul bih muttasil terbagi menjadi 3 bagian (mutakallim, mukhathab, ghaib).'
+      },
+      {
+        id: 32, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'مَا أَنْوَاعُ ضَمَائِرِ الْمَفْعُولِ بِهِ الْمُتَّصِلَةِ؟',
+        options: { a: 'ضَمَائِرُ الْمُتَكَلِّمِ وَالْمُخَاطَبِ وَالْغَائِبِ', b: 'ضَمَائِرُ الْمُذَكَّرِ وَالْمُؤَنَّثِ فَقَطْ', c: 'ضَمَائِرُ الْمُفْرَدِ وَالْمُثَنَّى فَقَطْ', d: 'ضَمَائِرُ الْمَاضِي وَالْمُضَارِعِ وَالْأَمْرِ' },
+        answer: 'a',
+        explanation: 'Jenis damir maf\'ul bih muttasil meliputi damir mutakallim, mukhathab, dan ghaib.'
+      },
+      {
+        id: 33, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'أَيُّ فِعْلٍ مِنَ الْأَفْعَالِ الْآتِيَةِ يَقْبَلُ الْمَفْعُولَ بِهِ (مُتَعَدٍّ)؟',
+        options: { a: 'شَكَرَ', b: 'شِيعَ', c: 'جَلَسَ', d: 'ذَهَبَ' },
+        answer: 'a',
+        explanation: 'شَكَرَ adalah fi\'il muta\'addid yang menerima objek (makhful bih).'
+      },
+      {
+        id: 34, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'مَا نَوْعَا الْأَفْعَالِ مِنْ حَيْثُ قَبُولُ الْمَفْعُولِ بِهِ؟',
+        options: { a: 'مَاضٍ وَمُضَارِعٌ', b: 'مُذَكَّرٌ وَمُؤَنَّثٌ', c: 'نَوْعٌ يَقْبَلُ الْمَفْعُولَ بِهِ، وَنَوْعٌ لَا يَقْبَلُهُ', d: 'مُفْرَدٌ وَمُثَنَّى' },
+        answer: 'c',
+        explanation: 'Dari sisi objek, fi\'il terbagi menjadi muta\'addid (menerima objek) dan lazim (tidak menerima objek).'
+      },
+      {
+        id: 35, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'مَاذَا نَزِيدُ إِذَا اتَّصَلَ الْفِعْلُ بِضَمِيرِ الْمَفْعُولِ بِهِ (ي)؟',
+        options: { a: 'أَلِفاً', b: 'وَاواً', c: 'تاءً', d: 'نُوناً (نون الوقاية)' },
+        answer: 'd',
+        explanation: 'Ditambahkan huruf nun (nun wiqayah) sebelum ya\' mutakallim agar fi\'il terjaga dari kasrah.'
+      },
+      {
+        id: 36, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'فِي جُمْلَةِ «شَكَرَنِي مُحَمَّدٌ»، مَا ضَمِيرُ الْمَفْعُولِ بِهِ؟',
+        options: { a: 'نِي', b: 'هُوَ', c: 'تُ', d: 'نَا' },
+        answer: 'a',
+        explanation: 'Damir maf\'ul bih dalam شكرني adalah huruf (ني).'
+      },
+      {
+        id: 37, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'أَيُّ الْكَلِمَاتِ الْآتِيَةِ تَحْتَوِي عَلَى ضَمِيرِ الْمَفْعُولِ بِهِ لِلْمُتَكَلِّمِ؟',
+        options: { a: 'عَرَفْتُمُوهُ', b: 'عَرَفَتْهُ', c: 'شَكَرَنِي', d: 'عَرَفَكُمْ' },
+        answer: 'c',
+        explanation: 'شَكَرَنِي mengandung damir mutakallim (ني).'
+      },
+      {
+        id: 38, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'مَاذَا نَزِيدُ إِذَا اتَّصَلَ ضَمِيرُ الْفَاعِلِ «تُمْ» بِضَمِيرِ الْمَفْعُولِ بِهِ؟',
+        options: { a: 'نُوناً', b: 'وَاواً', c: 'أَلِفاً', d: 'ياءً' },
+        answer: 'b',
+        explanation: 'Disisipkan huruf wawu penghubung (seperti pada عرفتموه).'
+      },
+      {
+        id: 39, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'مَا ضَمِيرُ الْمَفْعُولِ بِهِ فِي كَلِمَةِ «عَرَفْتُمُونِي»؟',
+        options: { a: 'تُمْ', b: 'وَاوُ الْجَمَاعَةِ', c: 'نِي', d: 'نَا' },
+        answer: 'c',
+        explanation: 'Damir maf\'ul bih dalam عرفتموني adalah (ني).'
+      },
+      {
+        id: 40, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'أَيُّ الْأَمْثِلَةِ الْآتِيَةِ يَدُلُّ عَلَى اتِّصَالِ ضَمِيرِ الْفَاعِلِ «تُمْ» بِضَمِيرِ الْمَفْعُولِ بِهِ «هُ»؟',
+        options: { a: 'عَرَفْتُمُونِي', b: 'عَرَفْتُمُوهُ', c: 'عَرَفْتُمُونَا', d: 'شَكَرَنِي' },
+        answer: 'b',
+        explanation: 'عَرَفْتُمُوهُ adalah contoh penggabungan تُمْ dengan damir هُ.'
+      },
+      {
+        id: 41, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'مَا الْحَرْفُ الَّذِي يُزَادُ فِي «عَرَفْتُمُونَا» بَعْدَ «تُمْ»؟',
+        options: { a: 'الْأَلِفُ', b: 'النُّونُ', c: 'الْيَاءُ', d: 'الْوَاوُ' },
+        answer: 'b',
+        explanation: 'Ditambahkan huruf nun dan wawu penghubung dalam bentuk عرفتمونا.'
+      },
+      {
+        id: 42, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'أَيُّ جُمْلَةٍ تَحْتَوِي عَلَى فِعْلٍ لَا يَقْبَلُ الْمَفْعُولَ بِهِ (فِعْلٍ لَازِمٍ)، وَفْقاً لِلْقَاعِدَةِ؟',
+        options: { a: 'شَكَرَ مُحَمَّدٌ مُعَلِّمَهُ', b: 'عَرَفَ الطَّالِبُ صَدِيقَهُ', c: 'شِيعَ الرَّجُلُ', d: 'شَكَرَنِي مُحَمَّدٌ' },
+        answer: 'c',
+        explanation: 'شِيعَ الرَّجُلُ (atau fi\'il lazim lainnya) tidak membutuhkan objek (makhful bih).'
+      },
+      {
+        id: 43, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'مَا الْغَرَضُ مِنْ زِيَادَةِ النُّونِ فِي «شَكَرَنِي»؟',
+        options: { a: 'لِاتِّصَالِ الْفِعْلِ بِضَمِيرِ الْمَفْعُولِ بِهِ (ي)', b: 'لِلْدَّلَالَةِ عَلَى الْمُثَنَّى', c: 'لِلْدَّلَالَةِ عَلَى الْجَمْعِ', d: 'لِلْدَّلَالَةِ عَلَى الْمُؤَنَّثِ' },
+        answer: 'a',
+        explanation: 'Nun tersebut adalah nun wiqayah untuk menyambungkan fi\'il dengan damir maf\'ul bih (ي).'
+      },
+      {
+        id: 44, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'أَيُّ مَجْمُوعَةٍ تَحْتَوِي عَلَى الْأَمْثِلَةِ الصَّحِيحَةِ لِاتِّصَالِ «تُمْ» بِضَمَائِرِ الْمَفْعُولِ بِهِ؟',
+        options: { a: 'كَتَبْتُ، كَتَبْنَا، كَتَبَ', b: 'شَكَرَنِي، شَكَرَهُ، شَكَرَنَا', c: 'عَرَفْتُمُونِي، عَرَفْتُمُوهُ، عَرَفْتُمُونَا', d: 'كَتَبَ، كَتَبَا، كَتَبُوا' },
+        answer: 'c',
+        explanation: 'Kelompok عَرَفْتُمُونِي، عَرَفْتُمُوهُ، عَرَفْتُمُونَا adalah contoh sahih bentuk gabungan تُمْ dengan damir maf\'ul bih.'
+      },
+      {
+        id: 45, dars: 'dars3', darsName: 'Dars 3: ضمائر المفعول به المتصلة',
+        q: 'إِذَا اتَّصَلَ ضَمِيرُ الْفَاعِلِ «تُمْ» بِضَمِيرِ الْمَفْعُولِ بِهِ «نَا»، فَمَا الصِّيغَةُ الصَّحِيحَةُ؟',
+        options: { a: 'عَرَفْتُمْنَا', b: 'عَرَفْتُمُونَا', c: 'عَرَفْتُمُوهُ', d: 'عَرَفْنَاهُمْ' },
+        answer: 'b',
+        explanation: 'Bentuk yang benar adalah عَرَفْتُمُونَا dengan penambahan wawu dan nun.'
+      },
+
+      // ==================== DARS 4 ====================
+      {
+        id: 46, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'مَا الشَّيْءُ الَّذِي جَاءَ بَعْدَ الْفِعْلِ الْمَاضِي الثَّلَاثِي فِي التَّصْرِيفِ؟',
+        options: { a: 'فِعْلِ الْأَمْرِ', b: 'الْمَصْدَرِ', c: 'الْفِعْلِ الْمُضَارِعِ', d: 'اسْمِ الْفَاعِلِ' },
+        answer: 'c',
+        explanation: 'Dalam urutan tashrif, fi\'il mudhari\' datang setelah fi\'il madhi.'
+      },
+      {
+        id: 47, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'مَاذَا نَزِيدُ فِي أَوَّلِ الْفِعْلِ الْمَاضِي الثَّلَاثِيِّ لِتَحْوِيلِهِ إِلَى الْمُضَارِعِ؟',
+        options: { a: 'حَرْفاً مِنْ أَحْرُفِ الْمُضَارَعَةِ', b: 'حَرْفاً مِنْ أَحْرُفِ الْجَرِّ', c: 'حَرْفاً مِنْ أَحْرُفِ الْعَطْفِ', d: 'حَرْفاً مِنْ أَحْرُفِ النَّدَاءِ' },
+        answer: 'a',
+        explanation: 'Untuk mengubah fi\'il madhi ke mudhari\', ditambahkan huruf mudhara\'ah di awalnya.'
+      },
+      {
+        id: 48, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'كَمْ عَدَدُ أَحْرُفِ الْمُضَارَعَةِ؟',
+        options: { a: 'حَرْفَانِ', b: 'ثَلَاثَةُ أَحْرُفٍ', c: 'خَمْسَةُ أَحْرُفٍ', d: 'أَرْبَعَةُ أَحْرُفٍ' },
+        answer: 'd',
+        explanation: 'Jumlah huruf mudhara\'ah ada 4 huruf (أنيت).'
+      },
+      {
+        id: 49, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'مَا أَحْرُفُ الْمُضَارَعَةِ؟',
+        options: { a: 'الْأَلِفُ، وَالْوَاوُ، وَالْيَاءُ، وَالنُّونُ', b: 'الْهَمْزَةُ، وَالتَّاءُ، وَالْيَاءُ، وَالنُّونُ', c: 'الْبَاءُ، وَالتَّاءُ، وَالْجِيمُ، وَالدَّالُ', d: 'الْهَمْزَةُ، وَالْكَافُ، وَاللَّامُ، وَالْمِيمُ' },
+        answer: 'b',
+        explanation: 'Empat huruf mudhara\'ah adalah Hamzah, Ta, Ya, dan Nun (أنيت).'
+      },
+      {
+        id: 50, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'أَيُّ حَرْفٍ مِنَ الْحُرُوفِ الْآتِيَةِ لَيْسَ مِنْ أَحْرُفِ الْمُضَارَعَةِ؟',
+        options: { a: 'الْهَمْزَةُ', b: 'التَّاءُ', c: 'الْيَاءُ', d: 'الْكَافُ' },
+        answer: 'd',
+        explanation: 'Huruf كاف (Kaf) bukan termasuk huruf mudhara\'ah.'
+      },
+      {
+        id: 51, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'مَاذَا نَفْعَلُ بِالْحَرْفِ الَّذِي بَعْدَ حَرْفِ الْمُضَارَعَةِ (فاء الفعل)؟',
+        options: { a: 'نَضُمُّهُ', b: 'نَكْسِرُهُ', c: 'نُسَكِّنُهُ', d: 'نَفْتَحُهُ' },
+        answer: 'c',
+        explanation: 'Huruf pertama setelah huruf mudhara\'ah (fa\' fi\'il) disukunkan.'
+      },
+      {
+        id: 52, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'إِذَا أَرَدْنَا تَحْوِيلَ (كَتَبَ) إِلَى الْمُضَارِعِ، فَمَا الصِّيغَةُ الصَّحِيحَةُ؟',
+        options: { a: 'يَكْتُبُ', b: 'كَاتِبٌ', c: 'اكْتُبْ', d: 'كَتَبَ' },
+        answer: 'a',
+        explanation: 'Perubahan كَتَبَ ke mudhari\' dengan ya\' mudhara\'ah menjadi يَكْتُبُ.'
+      },
+      {
+        id: 53, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'مَا حَرْفُ الْمُضَارَعَةِ فِي كَلِمَةِ «يَذْهَبُ»؟',
+        options: { a: 'النُّونُ', b: 'الْبَاءُ', c: 'الْهَمْزَةُ', d: 'الْيَاءُ' },
+        answer: 'd',
+        explanation: 'Awalan يَذْهَبُ menggunakan huruf Ya (ي) sebagai huruf mudhara\'ah.'
+      },
+      {
+        id: 54, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'مَا الْحَرْفُ الَّذِي نُسَكِّنُهُ بَعْدَ حَرْفِ الْمُضَارَعَةِ؟',
+        options: { a: 'لَامَ الْفِعْلِ', b: 'عَيْنَ الْفِعْلِ', c: 'فَاءَ الْفِعْلِ', d: 'الْحَرْفَ الْأَخِيرَ' },
+        answer: 'c',
+        explanation: 'Huruf yang disukunkan tepat setelah huruf mudhara\'ah adalah فَاءُ الْفِعْلِ.'
+      },
+      {
+        id: 55, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'مَا الْفِعْلُ الْمُضَارِعُ مِنْ «خَرَجَ»؟',
+        options: { a: 'خَارِجٌ', b: 'يَخْرُجُ', c: 'اِخْرُجْ', d: 'خَرَجَ' },
+        answer: 'b',
+        explanation: 'Bentuk fi\'il mudhari\' dari خَرَجَ adalah يَخْرُجُ.'
+      },
+      {
+        id: 56, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'أَيُّ كَلِمَةٍ تَبْدَأُ بِحَرْفٍ مِنْ أَحْرُفِ الْمُضَارَعَةِ؟',
+        options: { a: 'مَدْرَسَةٌ', b: 'كِتَابٌ', c: 'يَلْعَبُ', d: 'قَلَمٌ' },
+        answer: 'c',
+        explanation: 'يَلْعَبُ diawali dengan huruf Ya (ي), yang merupakan huruf mudhara\'ah.'
+      },
+      {
+        id: 57, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'مَا الْفِعْلُ الْمُضَارِعُ مِنْ «فَتَحَ» بِاسْتِخْدَامِ الْهَمْزَةِ حَرْفاً لِلْمُضَارَعَةِ؟',
+        options: { a: 'يَفْتَحُ', b: 'تَفْتَحُ', c: 'نَفْتَحُ', d: 'أَفْتَحُ' },
+        answer: 'd',
+        explanation: 'Menggunakan hamzah (أ) untuk mutakallim menghasilkan أَفْتَحُ.'
+      },
+      {
+        id: 58, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'إِذَا حَوَّلْنَا الْفِعْلَ (دَخَلَ) إِلَى الْمُضَارِعِ بِحَرْفِ الْيَاءِ، فَمَا الْكَلِمَةُ الصَّحِيحَةُ؟',
+        options: { a: 'يَدْخُلُ', b: 'يَدَخَلُ', c: 'يُدَخِلُ', d: 'دَاخِلٌ' },
+        answer: 'a',
+        explanation: 'Perubahan دَخَلَ dengan ya\' mudhara\'ah menjadi يَدْخُلُ.'
+      },
+      {
+        id: 59, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'أَيُّ مَجْمُوعَةٍ تَحْتَوِي عَلَى أَحْرُفِ الْمُضَارَعَةِ كُلِّهَا؟',
+        options: { a: 'أ، تَ، يَ، نَ', b: 'ب، ت، ج، د', c: 'أ، و، ي، ل', d: 'ت، ك، م، ن' },
+        answer: 'a',
+        explanation: 'Kelompok أ، تَ، يَ، نَ (أنيت) adalah seluruh huruf mudhara\'ah.'
+      },
+      {
+        id: 60, dars: 'dars4', darsName: 'Dars 4: تحويل الفعل الماضي إلى المضارع',
+        q: 'عِنْدَ تَحْوِيلِ الْفِعْلِ «جَلَسَ» إِلَى الْمُضَارِعِ، نُضِيفُ حَرْفَ الْمُضَارَعَةِ فِي أَوَّلِهِ، وَنُسَكِّنُ فَاءَ الْفِعْلِ. فَأَيُّ صِيغَةٍ تُمَثِّلُ ذَلِكَ صَحِيحاً؟',
+        options: { a: 'يَجْلِسُ', b: 'يَجَلِسُ', c: 'جَلَسَ', d: 'جَالِسٌ' },
+        answer: 'a',
+        explanation: 'يَجْلِسُ dibentuk dengan menambahkan ya\' mudhara\'ah dan mensukunkan jim (fa\' fi\'il).'
+      }
+    ];
+
+    // 3. STATE MANAGEMENT
+    let state = {
+      currentView: 'home',
+      activeMateriId: 'dars1',
+      quizFilter: 'all',
+      quizQuestions: [],
+      currentIndex: 0,
+      userAnswers: {},
+      instantFeedback: true,
+      slideDirection: 'right'
+    };
+
+    const OPTION_LABELS = { a: 'أ', b: 'ب', c: 'ج', d: 'د' };
+
+    // 4. INITIALIZATION
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDarsGrid();
+      renderMateriTabs();
+      renderMateriContent('dars1');
+      setupKeyboardAndTouch();
+    });
+
+    function navigateTo(view) {
+      state.currentView = view;
+      ['home', 'materi', 'quiz', 'result'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+
+      const navHome = document.getElementById('nav-home-btn');
+      const navMateri = document.getElementById('nav-materi-btn');
+      if (view === 'materi') {
+        navMateri.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amberAccent-500 text-tealDeep-950 shadow-sm flex items-center gap-1.5';
+        navHome.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-tealDeep-900 hover:bg-tealDeep-50';
+      } else {
+        navHome.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-tealDeep-900 text-white shadow-sm';
+        navMateri.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-tealDeep-900 bg-amberAccent-100/90 hover:bg-amberAccent-100 border border-amberAccent-500/30 flex items-center gap-1.5';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 5. RENDER HOME DARS CARDS
+    function renderDarsGrid() {
+      const grid = document.getElementById('dars-grid');
+      grid.innerHTML = MATERI_DATA.map((dars) => `
+        <div class="group bg-white rounded-2xl border border-tealDeep-100 hover:border-tealDeep-600 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-tealDeep-50 text-tealDeep-800 text-xs font-extrabold">${dars.badge}</span>
+              <span class="text-xs font-semibold text-teal-700/70">15 Soal</span>
+            </div>
+            <h4 class="arabic-text text-xl font-bold text-tealDeep-900 mb-1">${dars.arabicTitle}</h4>
+            <p class="text-sm font-bold text-slate-800">${dars.indoTitle}</p>
+            <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">${dars.summary}</p>
+          </div>
+          <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center gap-2">
+            <button onclick="startQuiz('${dars.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-tealDeep-900 hover:bg-tealDeep-800 text-white text-xs font-bold transition-colors">
+              Mulai Kuis
+            </button>
+            <button onclick="openMateri('${dars.id}')" class="py-2.5 px-3 rounded-xl bg-amberAccent-50 hover:bg-amberAccent-100 text-amberAccent-700 text-xs font-bold transition-colors" title="Baca Ringkasan Materi">
+              Materi
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 6. MATERI SECTION LOGIC
+    function openMateri(darsId) {
+      state.activeMateriId = darsId;
+      navigateTo('materi');
+      renderMateriTabs();
+      renderMateriContent(darsId);
+    }
+
+    function renderMateriTabs() {
+      const tabs = document.getElementById('materi-tabs');
+      tabs.innerHTML = MATERI_DATA.map(d => {
+        const active = d.id === state.activeMateriId;
+        return `
+          <button onclick="openMateri('${d.id}')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+            active
+              ? 'bg-tealDeep-900 text-white shadow-sm'
+              : 'bg-white text-slate-600 hover:bg-tealDeep-50 border border-tealDeep-100'
+          }">
+            ${d.badge}: ${d.indoTitle.split(' ')[0]}...
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMateriContent(darsId) {
+      const dars = MATERI_DATA.find(d => d.id === darsId) || MATERI_DATA[0];
+      const container = document.getElementById('materi-content');
+
+      container.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-tealDeep-100">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-amberAccent-100 text-amberAccent-700 text-xs font-extrabold mb-2">${dars.badge}</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-tealDeep-900">${dars.indoTitle}</h3>
+          </div>
+          <div class="arabic-text text-xl sm:text-2xl font-bold text-tealDeep-800 bg-tealDeep-50/70 px-5 py-2.5 rounded-2xl border border-tealDeep-100 self-start md:self-auto">
+            ${dars.arabicTitle}
+          </div>
+        </div>
+
+        <!-- Pengertian Umum -->
+        <div class="bg-tealBg rounded-2xl p-5 border border-tealDeep-100/80">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-tealDeep-800 mb-1.5">Pengertian & Konsep Dasar</h4>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${dars.summary}</p>
+        </div>
+
+        <!-- Kaidah Penting -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-extrabold text-tealDeep-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amberAccent-500"></span>
+            <span>Qoidah & Poin Penting Shorof</span>
+          </h4>
+          <ul class="space-y-2.5">
+            ${dars.kaidah.map(item => `
+              <li class="flex items-start gap-3 text-sm text-slate-700 bg-white p-3.5 rounded-xl border border-slate-100 shadow-2xs">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-tealDeep-100 text-tealDeep-900 font-bold text-xs flex items-center justify-center shrink-0">✓</span>
+                <span class="leading-relaxed">${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <!-- Tabel Rincian & Contoh -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-extrabold text-tealDeep-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-tealDeep-800"></span>
+            <span>Tabel Rincian & Contoh Berharakat</span>
+          </h4>
+          <div class="overflow-x-auto rounded-2xl border border-tealDeep-100">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-tealDeep-900 text-white text-xs uppercase tracking-wider">
+                  ${dars.tableHeaders.map(h => `<th class="py-3.5 px-4 font-bold">${h}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-tealDeep-100 text-sm">
+                ${dars.tableRows.map((row, rIdx) => `
+                  <tr class="${rIdx % 2 === 0 ? 'bg-white' : 'bg-tealDeep-50/30'}">
+                    ${row.map(cell => {
+                      const hasArabic = /[\u0600-\u06FF]/.test(cell);
+                      return `<td class="py-3.5 px-4 ${hasArabic ? 'arabic-text text-lg font-bold text-tealDeep-950' : 'text-slate-700'}">${cell}</td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CTA Latihan Soal Dars Ini -->
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-tealDeep-100">
+          <p class="text-xs sm:text-sm font-medium text-slate-500">Sudah menguasai materi <strong class="text-tealDeep-900">${dars.badge}</strong>? Uji pemahamanmu sekarang.</p>
+          <button onclick="startQuiz('${dars.id}')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amberAccent-500 hover:bg-amberAccent-600 text-tealDeep-950 font-extrabold text-sm shadow-md transition-all">
+            Latihan Soal ${dars.badge} (15 Soal) →
+          </button>
+        </div>
+      `;
+    }
+
+    // 7. QUIZ ENGINE
+    function startQuiz(filter, customList = null) {
+      state.quizFilter = filter;
+      state.instantFeedback = document.getElementById('opt-instant-feedback').checked;
+      const shouldShuffle = document.getElementById('opt-shuffle').checked;
+
+      let list = customList
+        ? [...customList]
+        : (filter === 'all' ? [...QUESTIONS_DATA] : QUESTIONS_DATA.filter(q => q.dars === filter));
+
+      if (shouldShuffle && !customList) {
+        list = list.sort(() => Math.random() - 0.5);
+      }
+
+      state.quizQuestions = list;
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.slideDirection = 'right';
+
+      navigateTo('quiz');
+      renderQuizSlide();
+    }
+
+    function restartCurrentQuiz() {
+      startQuiz(state.quizFilter, state.quizQuestions);
+    }
+
+    function retryWrongQuestions() {
+      const wrongList = state.quizQuestions.filter(q => state.userAnswers[q.id] !== q.answer);
+      if (wrongList.length === 0) return;
+      startQuiz('retry', wrongList);
+    }
+
+    function confirmExitQuiz() {
+      if (Object.keys(state.userAnswers).length === 0 || confirm('Keluar dari kuis ini? Progres jawabanmu saat ini akan direset.')) {
+        navigateTo('home');
+      }
+    }
+
+    function renderQuizSlide() {
+      const q = state.quizQuestions[state.currentIndex];
+      const total = state.quizQuestions.length;
+      const selected = state.userAnswers[q.id];
+
+      document.getElementById('quiz-badge').textContent = q.darsName.split(':')[0];
+      document.getElementById('quiz-title').textContent = q.darsName.split(':')[1] || q.darsName;
+      document.getElementById('quiz-counter').textContent = `${state.currentIndex + 1} / ${total}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      const pillsContainer = document.getElementById('quiz-pills');
+      pillsContainer.innerHTML = state.quizQuestions.map((item, idx) => {
+        const ans = state.userAnswers[item.id];
+        const isCurrent = idx === state.currentIndex;
+        let pillClass = 'bg-slate-100 text-slate-600 hover:bg-tealDeep-100';
+
+        if (ans) {
+          if (state.instantFeedback) {
+            pillClass = ans === item.answer
+              ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+              : 'bg-rose-100 text-rose-800 border border-rose-300';
+          } else {
+            pillClass = 'bg-tealDeep-100 text-tealDeep-900 border border-tealDeep-300';
+          }
+        }
+        if (isCurrent) {
+          pillClass += ' ring-2 ring-amberAccent-500 font-extrabold';
+        }
+
+        return `
+          <button onclick="jumpToSlide(${idx})" class="w-8 h-8 rounded-lg text-xs font-bold shrink-0 transition-all ${pillClass}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+
+      const activePill = pillsContainer.children[state.currentIndex];
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+
+      const card = document.getElementById('question-card');
+      card.classList.remove('slide-enter-right', 'slide-enter-left');
+      void card.offsetWidth;
+      card.classList.add(state.slideDirection === 'right' ? 'slide-enter-right' : 'slide-enter-left');
+
+      const optionsHTML = ['a', 'b', 'c', 'd'].map(key => {
+        if (!q.options[key]) return '';
+        const isSelected = selected === key;
+        const isCorrect = q.answer === key;
+        let btnStyle = 'border-slate-200 bg-white hover:border-tealDeep-600 hover:bg-tealDeep-50/40 text-tealDeep-950';
+        let badgeStyle = 'bg-tealDeep-50 text-tealDeep-900 border-tealDeep-200';
+        let statusIcon = '';
+
+        if (selected) {
+          if (state.instantFeedback) {
+            if (isCorrect) {
+              btnStyle = 'border-emerald-500 bg-emerald-50/80 text-emerald-950 ring-1 ring-emerald-500';
+              badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+              statusIcon = '<span class="text-xs font-extrabold text-emerald-700 mr-auto">✓ Benar</span>';
+            } else if (isSelected && !isCorrect) {
+              btnStyle = 'border-rose-500 bg-rose-50/80 text-rose-950 ring-1 ring-rose-500';
+              badgeStyle = 'bg-rose-600 text-white border-rose-600';
+              statusIcon = '<span class="text-xs font-extrabold text-rose-700 mr-auto">✕ Salah</span>';
+            } else {
+              btnStyle = 'border-slate-100 bg-slate-50/60 text-slate-400 opacity-75';
+            }
+          } else if (isSelected) {
+            btnStyle = 'border-tealDeep-800 bg-tealDeep-50 text-tealDeep-950 ring-1 ring-tealDeep-800';
+            badgeStyle = 'bg-tealDeep-900 text-white border-tealDeep-900';
+          }
+        }
+
+        return `
+          <button onclick="selectOption('${key}')" dir="rtl" class="w-full text-right p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 group ${btnStyle}">
+            <span class="w-9 h-9 rounded-xl border font-arabic text-lg font-bold flex items-center justify-center shrink-0 transition-colors ${badgeStyle}">
+              ${OPTION_LABELS[key]}
+            </span>
+            <span class="arabic-text text-xl sm:text-2xl font-bold flex-1 leading-relaxed">${q.options[key]}</span>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+
+      let feedbackBox = '';
+      if (selected && state.instantFeedback) {
+        const isRight = selected === q.answer;
+        feedbackBox = `
+          <div class="mt-5 p-4 rounded-2xl border ${isRight ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amberAccent-50 border-amberAccent-500/40 text-tealDeep-950'}">
+            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider mb-1 ${isRight ? 'text-emerald-700' : 'text-amberAccent-700'}">
+              <span>${isRight ? '✓ Jawaban Tepat!' : `✕ Kurang Tepat — Kunci Jawaban: (${OPTION_LABELS[q.answer]})`}</span>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed">${q.explanation}</p>
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between text-xs text-slate-400 font-semibold mb-4">
+            <span>Soal Nomor ${state.currentIndex + 1}</span>
+            <span>Pilih salah satu jawaban (أ / ب / ج / د)</span>
+          </div>
+          
+          <div dir="rtl" class="bg-tealBg border border-tealDeep-100 rounded-2xl p-5 sm:p-6 mb-6">
+            <p class="arabic-text text-2xl sm:text-3xl font-bold text-tealDeep-950 leading-loose">
+              ${q.q}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3">
+            ${optionsHTML}
+          </div>
+        </div>
+        ${feedbackBox}
+      `;
+
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('btn-next');
+      const nextLabel = document.getElementById('btn-next-label');
+
+      if (state.currentIndex === total - 1) {
+        nextLabel.textContent = 'Selesai & Lihat Rangkuman';
+        nextBtn.className = 'px-6 py-3 rounded-2xl bg-amberAccent-500 hover:bg-amberAccent-600 text-tealDeep-950 font-extrabold text-sm transition-all flex items-center gap-2 shadow-md';
+      } else {
+        nextLabel.textContent = 'Selanjutnya';
+        nextBtn.className = 'px-6 py-3 rounded-2xl bg-tealDeep-900 hover:bg-tealDeep-800 text-white font-bold text-sm transition-all flex items-center gap-2 shadow-md';
+      }
+    }
+
+    function selectOption(optionKey) {
+      const q = state.quizQuestions[state.currentIndex];
+      state.userAnswers[q.id] = optionKey;
+      renderQuizSlide();
+    }
+
+    function nextSlide() {
+      if (state.currentIndex < state.quizQuestions.length - 1) {
+        state.slideDirection = 'right';
+        state.currentIndex++;
+        renderQuizSlide();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function prevSlide() {
+      if (state.currentIndex > 0) {
+        state.slideDirection = 'left';
+        state.currentIndex--;
+        renderQuizSlide();
+      }
+    }
+
+    function jumpToSlide(idx) {
+      state.slideDirection = idx >= state.currentIndex ? 'right' : 'left';
+      state.currentIndex = idx;
+      renderQuizSlide();
+    }
+
+    // 8. FINISH & WRONG ANSWERS SUMMARY
+    function finishQuiz() {
+      const total = state.quizQuestions.length;
+      let correctCount = 0;
+      const wrongItems = [];
+
+      state.quizQuestions.forEach((q, idx) => {
+        const userAns = state.userAnswers[q.id];
+        if (userAns === q.answer) {
+          correctCount++;
+        } else {
+          wrongItems.push({ ...q, number: idx + 1, userAns });
+        }
+      });
+
+      const wrongCount = total - correctCount;
+      const percent = Math.round((correctCount / total) * 100);
+
+      document.getElementById('score-percent').textContent = `${percent}%`;
+      document.getElementById('score-correct').textContent = correctCount;
+      document.getElementById('score-wrong').textContent = wrongCount;
+      document.getElementById('score-total').textContent = total;
+
+      const heading = document.getElementById('result-heading');
+      if (percent === 100) heading.textContent = 'Mumtaz Jiddan! Sempurna 100%';
+      else if (percent >= 80) heading.textContent = 'Jayyid Jiddan! Hasil Sangat Baik';
+      else if (percent >= 60) heading.textContent = 'Jayyid! Terus Tingkatkan';
+      else heading.textContent = 'Tetap Semangat! Mari Tinjau Kesalahan';
+
+      const retryWrongBtn = document.getElementById('btn-retry-wrong');
+      if (wrongCount === 0) {
+        retryWrongBtn.classList.add('hidden');
+      } else {
+        retryWrongBtn.classList.remove('hidden');
+        retryWrongBtn.textContent = `Ulangi Hanya Soal yang Salah (${wrongCount})`;
+      }
+
+      const summaryContainer = document.getElementById('wrong-summary-container');
+      if (wrongItems.length === 0) {
+        summaryContainer.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-8 text-center space-y-2">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white text-2xl font-bold flex items-center justify-center mx-auto shadow-sm">✓</div>
+            <h3 class="text-xl font-extrabold text-emerald-950">Tidak Ada Jawaban yang Salah!</h3>
+            <p class="text-sm text-emerald-800 max-w-md mx-auto">MasyaAllah, kamu menjawab seluruh ${total} soal dengan benar. Kaidah shorofmu sudah sangat matang!</p>
+          </div>
+        `;
+      } else {
+        summaryContainer.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-tealDeep-900">Rangkuman Jawaban Salah & Kunci Jawaban Benar</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Ditemukan <strong class="text-rose-600">${wrongItems.length} soal</strong> yang perlu ditinjau kembali dari total ${total} soal.</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            ${wrongItems.map(item => {
+              const userOptionText = item.userAns && item.options[item.userAns]
+                ? `(${OPTION_LABELS[item.userAns]}) ${item.options[item.userAns]}`
+                : 'Tidak dijawab (Kosong)';
+              const correctOptionText = `(${OPTION_LABELS[item.answer]}) ${item.options[item.answer]}`;
+
+              return `
+                <div class="bg-white rounded-3xl border border-rose-200/80 p-5 sm:p-6 shadow-sm space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-extrabold">Soal No. ${item.number} • ${item.darsName.split(':')[0]}</span>
+                    <span class="text-xs font-bold text-rose-600">${item.userAns ? 'Jawaban Keliru' : 'Belum Dijawab'}</span>
+                  </div>
+
+                  <div dir="rtl" class="bg-tealBg rounded-2xl p-4 border border-slate-100">
+                    <p class="arabic-text text-xl sm:text-2xl font-bold text-tealDeep-950">${item.q}</p>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Jawaban User -->
+                    <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+                      <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 mb-1">✕ Jawaban Kamu</div>
+                      <div dir="rtl" class="arabic-text text-lg sm:text-xl font-bold text-rose-950">${userOptionText}</div>
+                    </div>
+
+                    <!-- Kunci Jawaban Benar -->
+                    <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-300">
+                      <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 mb-1">✓ Jawaban yang Benar</div>
+                      <div dir="rtl" class="arabic-text text-lg sm:text-xl font-bold text-emerald-950">${correctOptionText}</div>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-tealDeep-50/60 border border-tealDeep-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <strong class="text-tealDeep-900">Pembahasan Shorof:</strong> ${item.explanation}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      navigateTo('result');
+    }
+
+    // 9. KEYBOARD & TOUCH SWIPE NAVIGATION
+    function setupKeyboardAndTouch() {
+      document.addEventListener('keydown', (e) => {
+        if (state.currentView !== 'quiz') return;
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+      });
+
+      let touchStartX = 0;
+      let touchEndX = 0;
+      const wrapper = document.getElementById('slide-wrapper');
+
+      wrapper.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      wrapper.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 55) {
+          if (diff > 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
